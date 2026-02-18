@@ -1,0 +1,46 @@
+<!-- journal.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aperture · journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="site-wrapper">
+        <header class="main-header">
+            <a href="index.html" class="logo">aperture</a>
+            <nav class="nav-links">
+                <a href="index.html">gallery</a>
+                <a href="series.html">series</a>
+                <a href="journal.html" class="active">journal</a>
+                <a href="contact.html">contact</a>
+                <a href="admin.html">admin</a>
+            </nav>
+        </header>
+
+        <hr>
+        <h1 class="section-title">notes & observations</h1>
+        
+        <div class="journal-grid" id="journalGrid">
+            <!-- Journal entries will be populated by JavaScript -->
+        </div>
+        <hr>
+
+        <!-- Journal Entry Modal -->
+        <div id="journalModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+
+        <footer class="main-footer">
+            <span>© aperture · mmxxv</span>
+            <span>all images © kiptui</span>
+        </footer>
+    </div>
+    <script src="journal.js"></script>
+</body>
+</html>

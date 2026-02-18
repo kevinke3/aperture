@@ -1,0 +1,47 @@
+<!-- index.html - Gallery/Landing Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aperture · gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="site-wrapper">
+        <!-- header -->
+        <header class="main-header">
+            <a href="index.html" class="logo">aperture</a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">gallery</a>
+                <a href="series.html">series</a>
+                <a href="journal.html">journal</a>
+                <a href="contact.html">contact</a>
+                <a href="admin.html">admin</a>
+            </nav>
+        </header>
+
+        <!-- hero image -->
+        <section class="hero fade-in">
+            <img src="https://picsum.photos/1600/900?grayscale&seed=hero1" alt="hero" class="hero-image">
+            <div class="hero-overlay">
+                <h2>liminal spaces</h2>
+                <p>2025 · ongoing series</p>
+            </div>
+        </section>
+
+        <!-- gallery grid -->
+        <hr>
+        <h1 class="section-title">featured works</h1>
+        <div class="portfolio-grid" id="galleryGrid"></div>
+        <hr>
+
+        <!-- footer -->
+        <footer class="main-footer">
+            <span>© aperture · mmxxv</span>
+            <span>all images © kiptui</span>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

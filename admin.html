@@ -1,0 +1,124 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aperture · admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="site-wrapper">
+        <header class="main-header">
+            <a href="index.html" class="logo">aperture</a>
+            <nav class="nav-links">
+                <a href="index.html">gallery</a>
+                <a href="series.html">series</a>
+                <a href="journal.html">journal</a>
+                <a href="contact.html">contact</a>
+                <a href="admin.html" class="active">admin</a>
+            </nav>
+        </header>
+
+        <hr>
+        <h1 class="section-title">curator · panel</h1>
+        
+        <div class="admin-section">
+            <!-- Login Form -->
+            <div class="admin-login" id="loginBox">
+                <input type="password" id="passwordInput" placeholder="enter passcode" class="admin-input">
+                <button id="loginBtn" class="minimal-btn">unlock</button>
+                <div class="login-hint">hint: studio</div>
+            </div>
+            
+            <!-- Admin Dashboard (hidden until login) -->
+            <div class="admin-dashboard" id="dashboard" style="display: none;">
+                <div class="admin-header">
+                    <h2>session active · curator</h2>
+                    <button id="logoutBtn" class="minimal-btn">→ logout</button>
+                </div>
+
+                <!-- Dashboard Tabs -->
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="gallery">gallery</button>
+                    <button class="tab-btn" data-tab="series">series</button>
+                    <button class="tab-btn" data-tab="journal">journal</button>
+                </div>
+
+                <!-- Gallery Management Tab -->
+                <div class="tab-pane active" id="galleryTab">
+                    <h3>gallery images</h3>
+                    
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="galleryDropZone">
+                        <span class="upload-icon">⤴</span>
+                        <p>drag & drop images here</p>
+                        <p class="small">or click to browse</p>
+                        <input type="file" id="galleryFileInput" multiple accept="image/*" hidden>
+                    </div>
+
+                    <!-- Preview Grid -->
+                    <h4>preview before publish</h4>
+                    <div class="preview-grid" id="galleryPreviewGrid"></div>
+
+                    <!-- Current Gallery Management -->
+                    <h4>manage gallery</h4>
+                    <div class="manage-grid" id="galleryManageGrid"></div>
+                </div>
+
+                <!-- Series Management Tab -->
+                <div class="tab-pane" id="seriesTab" style="display: none;">
+                    <h3>photographic series</h3>
+                    
+                    <!-- Add New Series -->
+                    <div class="admin-form">
+                        <h4>add new series</h4>
+                        <input type="text" id="newSeriesTitle" placeholder="series title" class="admin-input">
+                        <input type="text" id="newSeriesYear" placeholder="year range (e.g. 2024–2025)" class="admin-input">
+                        <textarea id="newSeriesDescription" placeholder="series description" rows="3" class="admin-textarea"></textarea>
+                        <input type="text" id="newSeriesMeta" placeholder="meta (e.g. 12 images · medium format)" class="admin-input">
+                        <input type="text" id="newSeriesImage" placeholder="image URL (or leave for default)" class="admin-input">
+                        <button id="addSeriesBtn" class="minimal-btn">add series</button>
+                    </div>
+
+                    <!-- Series Management Grid -->
+                    <h4>manage existing series</h4>
+                    <div class="series-admin-grid" id="seriesManageGrid"></div>
+                </div>
+
+                <!-- Journal Management Tab -->
+                <div class="tab-pane" id="journalTab" style="display: none;">
+                    <h3>journal entries</h3>
+                    
+                    <!-- Add New Journal Entry -->
+                    <div class="admin-form">
+                        <h4>add new entry</h4>
+                        <input type="text" id="newJournalTitle" placeholder="entry title" class="admin-input">
+                        <input type="text" id="newJournalDate" placeholder="date (e.g. 27 march 2025)" class="admin-input">
+                        <input type="text" id="newJournalLocation" placeholder="location" class="admin-input">
+                        <textarea id="newJournalExcerpt" placeholder="excerpt" rows="2" class="admin-textarea"></textarea>
+                        <textarea id="newJournalIntro" placeholder="introduction" rows="2" class="admin-textarea"></textarea>
+                        <textarea id="newJournalBody" placeholder="field notes" rows="3" class="admin-textarea"></textarea>
+                        <textarea id="newJournalTechnical" placeholder="technical note" rows="2" class="admin-textarea"></textarea>
+                        <textarea id="newJournalReflection" placeholder="reflection" rows="3" class="admin-textarea"></textarea>
+                        <input type="text" id="newJournalCamera" placeholder="camera" class="admin-input">
+                        <input type="text" id="newJournalFilm" placeholder="film" class="admin-input">
+                        <button id="addJournalBtn" class="minimal-btn">add journal entry</button>
+                    </div>
+
+                    <!-- Journal Management Grid -->
+                    <h4>manage existing entries</h4>
+                    <div class="journal-admin-grid" id="journalManageGrid"></div>
+                </div>
+            </div>
+        </div>
+        <hr>
+
+        <footer class="main-footer">
+            <span>© aperture · mmxxv</span>
+            <span>all images © helena voss</span>
+        </footer>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

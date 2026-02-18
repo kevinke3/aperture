@@ -1,0 +1,1132 @@
+/* style.css - shared across all pages */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .nav-links a, .logo, .section-title, .minimal-btn, .admin-input,
+.contact-detail, .contact-note, .entry-read, .series-meta, .form-note {
+    font-weight: 200;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+h1.section-title {
+    font-size: 1.2rem;
+    letter-spacing: 0.3em;
+    margin: 2rem 0 1.5rem;
+    font-weight: 200;
+    color: #222;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 200;
+    letter-spacing: 0.3em;
+    text-decoration: none;
+    color: #111;
+}
+
+.site-wrapper {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 2.5rem 0;
+    width: 100%;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 200;
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    opacity: 0.5;
+}
+
+/* hero - shared */
+.hero {
+    margin: 3rem 0 4rem;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #f9f9f9;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.hero:hover .hero-image {
+    transform: scale(1.02);
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(3px);
+    padding: 1.2rem 2.2rem;
+    border-left: 3px solid white;
+}
+
+.hero-overlay h2 {
+    font-size: 1.8rem;
+    font-weight: 200;
+    letter-spacing: 0.3em;
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+}
+
+.hero-overlay p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* gallery grid */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0 3rem;
+}
+
+.grid-item {
+    position: relative;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    aspect-ratio: 4 / 5;
+    cursor: pointer;
+}
+
+.grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.6s ease, transform 1s ease;
+}
+
+.grid-item:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.grid-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    color: #111;
+    padding: 1rem 1.2rem;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    border-top: 1px solid rgba(255,255,255,0.8);
+    text-transform: uppercase;
+}
+
+.grid-item:hover .grid-caption {
+    transform: translateY(0);
+}
+
+/* series page */
+.series-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin: 3rem 0;
+}
+
+.series-card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.series-image {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.series-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+}
+
+.series-card:hover .series-image img {
+    filter: grayscale(0%);
+}
+
+.series-info h2 {
+    font-size: 1.1rem;
+    font-weight: 200;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+}
+
+.series-year {
+    font-size: 0.75rem;
+    color: #777;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+}
+
+.series-description {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 1rem;
+}
+
+.series-meta {
+    font-size: 0.7rem;
+    color: #888;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* journal page */
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    margin: 3rem 0;
+}
+
+.journal-entry {
+    border-top: 1px solid #eee;
+    padding-top: 1.5rem;
+}
+
+.entry-date {
+    font-size: 0.7rem;
+    color: #999;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.journal-entry h2 {
+    font-size: 1.1rem;
+    font-weight: 200;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+}
+
+.entry-excerpt {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 1rem;
+}
+
+.entry-read {
+    font-size: 0.7rem;
+    text-decoration: none;
+    color: #333;
+    letter-spacing: 0.15em;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.entry-read:hover {
+    border-bottom-color: #333;
+}
+
+/* contact page */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin: 3rem 0;
+}
+
+.contact-info h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-address {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    color: #333;
+    text-transform: none;
+    letter-spacing: 0.05em;
+}
+
+.contact-detail {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.contact-note {
+    font-size: 0.75rem;
+    color: #777;
+    margin: 1.5rem 0;
+    font-style: italic;
+}
+
+.studio-hours {
+    margin: 2rem 0;
+}
+
+.studio-hours h3 {
+    font-size: 0.8rem;
+    margin-bottom: 0.8rem;
+    font-weight: 200;
+}
+
+.studio-hours p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #555;
+    text-transform: none;
+    letter-spacing: 0.05em;
+}
+
+.contact-form {
+    margin: 2rem 0;
+}
+
+.contact-form h3 {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    background: white;
+    font-family: inherit;
+    font-size: 0.85rem;
+    border-radius: 0;
+}
+
+.form-textarea {
+    resize: vertical;
+}
+
+.form-btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.form-note {
+    font-size: 0.7rem;
+    color: #777;
+    text-align: center;
+}
+
+.map-placeholder {
+    background: #f8f8f8;
+    height: 300px;
+    position: relative;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.map-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(#ddd 1px, transparent 1px),
+        linear-gradient(90deg, #ddd 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.3;
+}
+
+.map-marker {
+    font-size: 3rem;
+    color: #111;
+    position: relative;
+    z-index: 2;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.8; transform: scale(1); }
+}
+
+.map-label {
+    position: relative;
+    z-index: 2;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    background: white;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #ddd;
+    margin-top: 1rem;
+}
+
+.map-streets {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.65rem;
+    color: #888;
+    letter-spacing: 0.2em;
+    background: rgba(255,255,255,0.8);
+    padding: 0.5rem;
+}
+
+.map-directions {
+    margin-top: 1rem;
+}
+
+.direction-note {
+    font-size: 0.8rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+    text-transform: none;
+}
+
+.social-links-contact {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.social-link {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.social-link:hover {
+    border-bottom-color: #333;
+}
+
+/* admin page */
+.admin-section {
+    margin: 3rem 0;
+}
+
+.admin-login {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 400px;
+    margin: 2rem 0;
+}
+
+.admin-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 0.85rem;
+    border-radius: 0;
+}
+
+.admin-input:focus {
+    outline: 1px solid #aaa;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.admin-header h2 {
+    font-size: 1rem;
+    font-weight: 200;
+}
+
+.minimal-btn {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 0.6rem 1.8rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: 0.25s;
+    color: #333;
+    border-radius: 0;
+}
+
+.minimal-btn:hover {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+.upload-area {
+    border: 1px dashed #ccc;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    background: #fafafa;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.upload-area:hover {
+    background: #f0f0f0;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.8rem;
+    opacity: 0.6;
+}
+
+.small {
+    font-size: 0.7rem;
+    opacity: 0.5;
+    margin-top: 0.5rem;
+}
+
+.preview-grid, .manage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.preview-item, .manage-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f0f0f0;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.preview-item img, .manage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-actions, .manage-actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(4px);
+    padding: 0.4rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    transform: translateY(100%);
+    transition: transform 0.2s;
+}
+
+.preview-item:hover .preview-actions,
+.manage-item:hover .manage-actions {
+    transform: translateY(0);
+}
+
+.mini-btn {
+    background: white;
+    border: 1px solid #aaa;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+}
+
+.mini-btn:hover {
+    background: #111;
+    color: white;
+}
+
+.series-admin-grid,
+.journal-admin-grid {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0 2rem;
+}
+
+.series-admin-item,
+.journal-admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    border: 1px solid #eee;
+    font-size: 0.85rem;
+}
+
+/* footer */
+.main-footer {
+    margin-top: 4rem;
+    padding: 2rem 0 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    border-top: 1px solid #f0f0f0;
+    color: #666;
+}
+
+/* fade-in */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s forwards;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* mobile */
+@media (max-width: 900px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .series-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .journal-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .hero-overlay {
+        bottom: 1.5rem;
+        left: 1.5rem;
+        padding: 0.8rem 1.5rem;
+    }
+    .hero-overlay h2 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-wrapper {
+        padding: 1rem 1rem 2rem;
+    }
+    .main-header {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+    }
+    .nav-links {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+    .series-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Add to style.css */
+
+/* Journal Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+}
+
+.modal-content {
+    position: relative;
+    background-color: #ffffff;
+    margin: 5% auto;
+    padding: 3rem;
+    max-width: 800px;
+    width: 90%;
+    border: 1px solid #eee;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2rem;
+    font-weight: 200;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #111;
+}
+
+.modal-journal-entry {
+    padding: 1rem 0;
+}
+
+.modal-journal-entry .entry-header {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1.5rem;
+}
+
+.modal-journal-entry .entry-date {
+    font-size: 0.75rem;
+    color: #999;
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.modal-journal-entry h2 {
+    font-size: 1.8rem;
+    font-weight: 200;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.modal-journal-entry .entry-location {
+    font-size: 0.8rem;
+    color: #777;
+    letter-spacing: 0.15em;
+    font-style: italic;
+}
+
+.modal-journal-entry .entry-full-content {
+    margin: 2rem 0;
+}
+
+.modal-journal-entry .entry-section {
+    margin-bottom: 2rem;
+}
+
+.modal-journal-entry .entry-section h3 {
+    font-size: 0.9rem;
+    font-weight: 200;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.modal-journal-entry .entry-section p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+}
+
+.modal-journal-entry .entry-section .technical-note {
+    background: #f9f9f9;
+    padding: 1.2rem;
+    border-left: 2px solid #ddd;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #555;
+    margin: 1.5rem 0;
+}
+
+.modal-journal-entry .entry-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.modal-journal-entry .entry-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.modal-journal-entry .entry-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(80%);
+    transition: filter 0.4s ease;
+}
+
+.modal-journal-entry .entry-image:hover img {
+    filter: grayscale(0%);
+}
+
+.modal-journal-entry .entry-metadata {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+    font-size: 0.8rem;
+    color: #777;
+    letter-spacing: 0.1em;
+}
+
+/* Update journal grid for better interaction */
+.journal-entry {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.journal-entry:hover {
+    opacity: 0.8;
+}
+
+.entry-read {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: #333;
+    letter-spacing: 0.15em;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.journal-entry:hover .entry-read {
+    border-bottom-color: #333;
+}
+
+/* Mobile responsiveness for modal */
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 1.5rem;
+        margin: 2% auto;
+        width: 95%;
+    }
+    
+    .modal-journal-entry h2 {
+        font-size: 1.4rem;
+    }
+    
+    .modal-journal-entry .entry-images {
+        grid-template-columns: 1fr;
+    }
+    
+    .close-modal {
+        top: 1rem;
+        right: 1rem;
+        font-size: 1.8rem;
+    }
+}
+
+/* Add to style.css */
+
+/* Admin Dashboard Enhancements */
+.admin-dashboard {
+    background: #ffffff;
+    padding: 2rem;
+    border: 1px solid #f0f0f0;
+    margin-top: 2rem;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.tab-btn:hover {
+    color: #111;
+}
+
+.tab-btn.active {
+    color: #111;
+    border-bottom: 2px solid #111;
+}
+
+.tab-pane {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.admin-form {
+    background: #fafafa;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid #eee;
+}
+
+.admin-form h4 {
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.admin-textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    background: white;
+    font-family: inherit;
+    font-size: 0.85rem;
+    border-radius: 0;
+    resize: vertical;
+}
+
+.admin-textarea:focus {
+    outline: 1px solid #aaa;
+}
+
+.login-hint {
+    font-size: 0.7rem;
+    color: #999;
+    margin-left: 1rem;
+    letter-spacing: 0.1em;
+}
+
+.manage-item {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #f5f5f5;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.manage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.manage-actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+    padding: 0.8rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    transform: translateY(100%);
+    transition: transform 0.2s;
+}
+
+.manage-item:hover .manage-actions {
+    transform: translateY(0);
+}
+
+.mini-btn {
+    background: white;
+    border: 1px solid #aaa;
+    font-size: 0.65rem;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+}
+
+.mini-btn:hover {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+.series-admin-item,
+.journal-admin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #eee;
+    margin-bottom: 0.5rem;
+    background: white;
+    transition: background 0.2s;
+}
+
+.series-admin-item:hover,
+.journal-admin-item:hover {
+    background: #fafafa;
+}
+
+.series-admin-item span,
+.journal-admin-item span {
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+.series-admin-item .item-actions,
+.journal-admin-item .item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.preview-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview-actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(4px);
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    transform: translateY(100%);
+    transition: transform 0.2s;
+}
+
+.preview-item:hover .preview-actions {
+    transform: translateY(0);
+}
+
+.upload-area {
+    border: 2px dashed #ddd;
+    padding: 3rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    background: #fafafa;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-area:hover {
+    background: #f5f5f5;
+    border-color: #aaa;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.small {
+    font-size: 0.7rem;
+    color: #999;
+    margin-top: 0.5rem;
+}
+
+h4 {
+    font-size: 0.9rem;
+    margin: 1.5rem 0 1rem;
+    font-weight: 200;
+    letter-spacing: 0.2em;
+}
+
+/* Success/Error Messages */
+.admin-message {
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+}
+
+.admin-message.success {
+    background: #f0f7f0;
+    border-color: #88aa88;
+    color: #226622;
+}
+
+.admin-message.error {
+    background: #fcf0f0;
+    border-color: #ccaaaa;
+    color: #992222;
+}
